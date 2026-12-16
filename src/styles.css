@@ -1,4 +1,1 @@
-h1 {
-  color: rgb(69, 173, 125);
-  font-family: cursive;
-}
+@import 'tailwindcss';
