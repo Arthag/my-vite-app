@@ -1,5 +1,6 @@
 import Leaflet from 'leaflet';
 import 'leaflet/dist/leaflet.css';
+import { popupTemplate } from './components/popup.js';
 
 console.log(Leaflet);
 
@@ -17,31 +18,37 @@ const myLocations = [
     name: "Cologne Cathedral",
     location: [50.941349, 6.957835],
     description: "monumental Gothic cathedral and UNESCO World Heritage site",
+    image: "/img/cologne-cathedral.jpeg"
   },
   {
     name: "Church of Kleingladbach",
     location: [51.076172, 6.222253],
     description: "A church in a small village",
+    image: "/img/church-kleingladbach.jpeg",
   },
   {
     name: "Lookout Jackerath Garzweiler Skywalk",
     location: [51.046123, 6.461498],
     description: "A huge hole from diggin coal in the past",
+    image: "/img/garzweiler.jpeg",
   },
   {
     name: "El Greco Mönchengladbach",
     location: [51.204190, 6.473632],
     description: "A greek restaurant.",
+    image: "/img/greek-tavern.jpeg",
   },{
     name: "Heritage Preservation",
     location: [50.939493, 6.183991],
     description: "Protected english oak, between 100 and 200 years old.",
+    image: "/img/old-oak.jpeg",
   },
 ];
 
 myLocations.forEach((location) => {
   Leaflet.marker(location.location, {title: location.name, icon: markerIcon })
-    .bindPopup(`<b>${location.name}</b><hr/><p>${location.description}</p>`)
+    //.bindPopup(`<b>${location.name}</b><hr/><p>${location.description}</p>`)
+    .bindPopup(popupTemplate(location))
     .addTo(map);
 });
 
