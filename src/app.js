@@ -9,35 +9,39 @@ const markerIcon = Leaflet.icon({
     iconAnchor: [10, 20],
 });
 
-const CENTERCOORDINATES = [52.457131, 13.54007]; // WBS coordinates
+const CENTERCOORDINATES = [51.080919, 6.426082]; // center coordinates
 const map = Leaflet.map('map').setView(CENTERCOORDINATES, 13); // create a map object with a center and zoom level
 
 const myLocations = [
   {
-    name: "WBS CODING SCHOOL",
-    location: [52.457131, 13.54007],
-    description: "The best coding school in the world",
+    name: "Cologne Cathedral",
+    location: [50.941349, 6.957835],
+    description: "monumental Gothic cathedral and UNESCO World Heritage site",
   },
   {
-    name: "Alexanderplatz",
-    location: [52.521918, 13.413215],
-    description: "The most famous square in Berlin",
+    name: "Church of Kleingladbach",
+    location: [51.076172, 6.222253],
+    description: "A church in a small village",
   },
   {
-    name: "Brandenburg Gate",
-    location: [52.516275, 13.377704],
-    description: "The most famous gate in Berlin",
+    name: "Lookout Jackerath Garzweiler Skywalk",
+    location: [51.046123, 6.461498],
+    description: "A huge hole from diggin coal in the past",
   },
   {
-    name: "Berlin Wall",
-    location: [52.507541, 13.39032],
-    description: "The most famous wall in Berlin",
+    name: "El Greco Mönchengladbach",
+    location: [51.204190, 6.473632],
+    description: "A greek restaurant.",
+  },{
+    name: "Heritage Preservation",
+    location: [50.939493, 6.183991],
+    description: "Protected english oak, between 100 and 200 years old.",
   },
 ];
 
 myLocations.forEach((location) => {
-  Leaflet.marker(location.location, { icon: markerIcon })
-    .bindPopup(location.description)
+  Leaflet.marker(location.location, {title: location.name, icon: markerIcon })
+    .bindPopup(`<b>${location.name}</b><hr/><p>${location.description}</p>`)
     .addTo(map);
 });
 
